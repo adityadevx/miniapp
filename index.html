@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <h1>Telegram Mini App Example</h1>
+  <pre id="output"></pre>
+
+  <script>
+    // Access the Telegram Web App object
+    const tg = window.Telegram.WebApp;
+
+    // Get raw initData string
+    const initData = tg.initData;
+
+    // Get parsed data safely
+    const initDataUnsafe = tg.initDataUnsafe; // contains user, chat, start_param, etc.
+
+    // Display it
+    document.getElementById('output').textContent = JSON.stringify(initDataUnsafe, null, 2);
+
+    // Example: get start parameter passed from bot
+    const startParam = initDataUnsafe.start_param; // this is the parameter sent via bot
+    console.log("Start parameter:", startParam);
+  </script>
+</body>
+</html>
